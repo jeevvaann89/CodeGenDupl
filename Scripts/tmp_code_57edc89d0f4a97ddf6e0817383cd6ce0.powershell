@@ -1,0 +1,1 @@
+   Remove-Item Env:K6_BROWSER_ENABLED

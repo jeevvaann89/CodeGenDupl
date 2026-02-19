@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Agent History Viewer</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background: #f9f9f9; }
+    h1 { color: #333; }
+    select, button { padding: 6px 10px; margin: 10px 0; }
+    .step { background: #fff; border: 1px solid #ddd; padding: 15px; margin: 10px 0; border-radius: 6px; }
+    .step h3 { margin: 0; color: #444; }
+    .meta { font-size: 12px; color: #777; margin-bottom: 10px; }
+    pre { background: #eee; padding: 8px; border-radius: 4px; overflow-x: auto; }
+    img.screenshot {
+      max-width: 300px;   /* shrink width */
+      max-height: 200px;  /* shrink height */
+      margin-top: 10px;
+      border: 1px solid #ccc;
+      border-radius: 4px;
+      object-fit: cover;  /* keep aspect ratio while cropping if needed */
+    }
+  </style>
+</head>
+<body>
+  <h1>Agent History Viewer</h1>
+  <label for="scenarioSelect">Choose a scenario:</label>
+  <select id="scenarioSelect"></select>
+  <button onclick="loadScenario()">Load</button>
+
+  <div id="scenarioContainer"></div>
+
+  <script>
+    async function loadIndex() {
+      const res = await fetch('index.json');
+      const data = await res.json();
+      const select = document.getElementById('scenarioSelect');
+      data.files.forEach(file => {
+        const option = document.createElement('option');
+        option.value = file;
+        option.textContent = file;
+        select.appendChild(option);
+      });
+    }
+
+    async function loadScenario() {
+      const file = document.getElementById('scenarioSelect').value;
+      const res = await fetch(file);
+      const data = await res.json();
+      const container = document.getElementById('scenarioContainer');
+      container.innerHTML = '';
+
+      data.history.forEach(step => {
+        const div = document.createElement('div');
+        div.className = 'step';
+
+        // screenshot if present
+        let screenshotHtml = '';
+        if (step.state && step.state.screenshot) {
+          screenshotHtml = `<img class="screenshot" src="data:image/png;base64,${step.state.screenshot}" alt="Step ${step.metadata.step_number} screenshot"/>`;
+        }
+
+        div.innerHTML = `
+          <h3>Step ${step.metadata.step_number}</h3>
+          <p><strong>Start:</strong> ${new Date(step.metadata.step_start_time * 1000).toLocaleString()}</p>
+          <p><strong>End:</strong> ${new Date(step.metadata.step_end_time * 1000).toLocaleString()}</p>
+          <div class="meta"><strong>Input tokens:</strong> ${step.metadata.input_tokens}</div>
+          <p><strong>Evaluation:</strong> ${step.model_output.current_state.evaluation_previous_goal}</p>
+          <p><strong>Next Goal:</strong> ${step.model_output.current_state.next_goal}</p>
+          <p><strong>Result:</strong> ${step.result.map(r => r.extracted_content).join('<br>')}</p>
+          <p><strong>Page:</strong> ${step.state.url} (${step.state.title})</p>
+          ${screenshotHtml}
+        `;
+        container.appendChild(div);
+      });
+    }
+
+    // load scenario list on page load
+    loadIndex();
+  </script>
+</body>
+</html>
