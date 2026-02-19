@@ -1,0 +1,76 @@
+{
+    "anonymousId": [
+        "d18e1284-0c53-4d23-a713-5b3b00986ae3"
+    ],
+    "integrations.Actions Amplitude.session_id": [
+        "1760012949457"
+    ],
+    "messageId": [
+        "ajs-next-1760012996005-502070a1-d748-4da4-ba59-...",
+        "ajs-next-1760013039547-4991399a-6995-482a-a8f3-...",
+        "ajs-next-1760012996090-d7488da4-fa59-4753-8991-...",
+        "ajs-next-1760012963230-135b3b00-986a-4370-9bc7-...",
+        "ajs-next-1760013052299-e094a376-f7d8-44b1-b05c-...",
+        "ajs-next-1760012949196-8e12840c-53bd-4327-935b-...",
+        "ajs-next-1760012992679-e3705bc7-e875-4996-b950-...",
+        "ajs-next-1760012951128-bd232713-5b3b-4098-aae3-...",
+        "ajs-next-1760012996361-59e75349-9139-4a69-95a8-...",
+        "ajs-next-1760013039855-a82ae8f3-c5af-4f4b-a263-...",
+        "ajs-next-1760013058682-104529f3-3e7c-414a-b26d-...",
+        "ajs-next-1760013052307-a376f7d8-e4b1-405c-9045-...",
+        "ajs-next-1760013052155-e263e094-a376-47d8-a4b1-...",
+        "ajs-next-1760013039838-6995a82a-e8f3-45af-af4b-...",
+        "ajs-next-1760012992774-e8757996-f950-4070-a1d7-...",
+        "ajs-next-1760012992762-5bc7e875-7996-4950-a070-...",
+        "ajs-next-1760013058669-305c1045-29f3-4e7c-b14a-...",
+        "ajs-next-1760013058791-3e7c314a-f26d-44c8-b238-...",
+        "ajs-next-1760013058786-29f33e7c-314a-426d-a4c8-...",
+        "ajs-next-1760012996079-70a1d748-8da4-4a59-a753-...",
+        "ajs-next-1760012963349-3b00986a-e370-4bc7-a875-...",
+        "ajs-next-1760013052080-ef4be263-e094-4376-b7d8-...",
+        "ajs-next-1760013039643-399a6995-a82a-48f3-85af-..."
+    ],
+    "properties.gitSha": [
+        "107f558846c1f9dfbc002ba22e35fff0262b501f"
+    ],
+    "properties.sendMoneySessionId": [
+        "67e46c2a-f11a-4198-b48c-fe6e00b0ca96"
+    ],
+    "writeKey": [
+        "GH5pEFkoRDgA3WeDpHMdUk1GIxJwrKh5"
+    ],
+    "authorization": [
+        "Bearer 890f3572c76e60b39c50bb1571db766c"
+    ],
+    "device_id": [
+        "d18e1284-0c53-4d23-a713-5b3b00986ae3"
+    ],
+    "session_id": [
+        "1760012949457"
+    ],
+    "sessionId": [
+        "344532ee-652c-45c9-9945-7d561bb59389"
+    ],
+    "sendMoneySessionId": [
+        "67e46c2a-f11a-4198-b48c-fe6e00b0ca96"
+    ],
+    "uid": [
+        "rbos-24d574fb-0fa7-4093-946a-02e565f62c38"
+    ],
+    "properties.customProperties.sendMoneySessionId": [
+        "67e46c2a-f11a-4198-b48c-fe6e00b0ca96"
+    ],
+    "customProperties": [
+        "{\"pageNavigationDirection\":\"go-forward\",\"buttonAppearsDisabled\":false,\"sendMoneySessionId\":\"67e46c2a-f11a-4198-b48c-fe6e00b0ca96\",\"group\":\"payments/insights\",\"accountingIntegration\":null,\"withOCR\":false,\"recipientTransactionPartyId\":\"party-mockrecipientid0\",\"billAttached\":false,\"hadMatchedRecipient\":false,\"billModuleOpen\":false}",
+        "{\"buttonAppearsDisabled\":false,\"paymentMethod\":\"electronic\",\"paymentAmount\":100,\"paymentSource\":\"mercurybankid2\",\"paymentSendOn\":\"2025-10-09T00:00:00.000Z\",\"paymentRepeat\":false,\"intlWireUsdShaOurs\":\"ours\",\"pageNavigationDirection\":\"go-forward\",\"sendMoneySessionId\":\"67e46c2a-f11a-4198-b48c-fe6e00b0ca96\",\"group\":\"payments/insights\",\"accountingIntegration\":null,\"withOCR\":false,\"recipientTransactionPartyId\":\"party-mockrecipientid0\",\"billAttached\":false,\"hadMatchedRecipient\":false,\"billModuleOpen\":false}",
+        "{\"pageNavigationDirection\":\"go-forward\",\"buttonAppearsDisabled\":false,\"sendMoneySessionId\":\"67e46c2a-f11a-4198-b48c-fe6e00b0ca96\",\"group\":\"payments/insights\",\"accountingIntegration\":null,\"paymentMethod\":\"electronic\",\"withOCR\":false,\"recipientTransactionPartyId\":\"party-mockrecipientid0\",\"billAttached\":false,\"paymentAmount\":\"100\",\"paymentFromAccountTransactionPartyId\":\"party-mercurybankid2\",\"paymentSendOn\":\"2025-10-09T00:00:00.000Z\",\"paymentIsRecurring\":false,\"paymentIsImmediate\":true,\"hadMatchedRecipient\":false,\"billModuleOpen\":false}",
+        "{\"paymentMethod\":\"electronic\",\"sendMoneySessionId\":\"67e46c2a-f11a-4198-b48c-fe6e00b0ca96\",\"group\":\"payments/insights\",\"accountingIntegration\":null,\"withOCR\":false,\"recipientTransactionPartyId\":\"party-mockrecipientid0\",\"billAttached\":false,\"hadMatchedRecipient\":false,\"billModuleOpen\":false}",
+        "{\"recipientId\":\"mockrecipientid0\",\"recipientTPId\":\"party-mockrecipientid0\",\"recipientName\":\"Jason Green\",\"sendMoneySessionId\":\"67e46c2a-f11a-4198-b48c-fe6e00b0ca96\",\"group\":\"payments/insights\",\"accountingIntegration\":null,\"withOCR\":false,\"billAttached\":false,\"hadMatchedRecipient\":false}"
+    ],
+    "[Amplitude] Session Replay ID": [
+        "d18e1284-0c53-4d23-a713-5b3b00986ae3/1760012949457"
+    ],
+    "viewportWidth": [
+        "1904"
+    ]
+}

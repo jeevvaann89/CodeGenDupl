@@ -1,0 +1,226 @@
+
+
+User Story
+As a registered user,
+I want to navigate to the Credit Accounts page at https://demo.mercury.com/accounts/credit,
+So that I can perform a payment transaction from my balance and verify the transaction is successful.
+
+Workflow Steps to Cover
+Open https://demo.mercury.com/accounts/credit.
+Verify the Dashboard page loads successfully.
+From the Dashboard, click on Payment menu or button.
+Verify the Payment section loads.
+Click on Send Money.
+In the recipient section, search and select Jason Green.
+Verify Jason Green is selected successfully.
+Navigate to the payment method section.
+Select ACH as the payment method.
+Verify ACH is selected successfully.
+Click on Next.
+Enter $100 as the payment amount.
+Click Next.
+Select GL code as 782 – Expense Account.
+Click on Next.
+
+Acceptance Criteria
+User should be able to load the Dashboard page without error.
+Payment menu should be clickable and lead to Payment section.
+User should be able to search and select a recipient.
+Correct recipient selection should be reflected.
+Payment method should support selecting ACH.
+Payment amount should accept valid values and reject invalid ones.
+GL code should be selectable from dropdown.
+Payment should complete successfully and show confirmation.
+Transaction should appear in transaction history.
+Errors should appear for invalid inputs (wrong recipient, unsupported method, invalid amount, missing GL code).
+
+
+
+Cover both positive and negative scenarios, such as:
+Successful payment with valid data
+Payment with insufficient balance
+Payment with invalid/empty recipient
+Payment with invalid amount (e.g., $0, negative, or non-numeric input)
+Payment without selecting GL code
+Payment with unsupported method (if available)
+Validation of confirmation message and transaction history.*
+
+====================================================================================================================
+User is logged in, and the URL for the dashboard is https://demo.mercury.com/accounts/credit.
+
+1. Open https://demo.mercury.com/accounts/credit.
+2. Verify page content loads correctly.
+
+Dashboard page is loaded successfully.
+
+1. Click on the Payment menu/button.
+2. Verify the Payment section is loaded.
+
+Payment section is loaded successfully.
+
+1. Click on Send Money.
+2. Search for the recipient “Jason Green”.
+3. Select “Jason Green” from the search results.
+
+Payment section is loaded successfully.
+
+1. Click on Send Money.
+2. Search for a non-existent or invalid recipient name (e.g., “Invalid User”).
+
+A valid recipient is selected in the recipient field.
+
+1. Navigate to the payment method section.
+2. Select ACH as the payment method.
+
+A valid recipient is selected in the recipient field.
+
+1. Navigate to the payment method section.
+2. Attempt to select an unsupported method (e.g., “Invalid Method”).
+
+ACH payment method is selected successfully.
+
+1. Enter $100 in the payment amount field.
+2. Verify the entered amount is accepted.
+
+ACH payment method is selected successfully.
+
+1. Enter invalid payment amounts (e.g., $0, -50, or “abc”).
+2. Verify errors are displayed for each invalid input.
+
+Valid payment amount is entered in the amount field.
+
+1. Navigate to the GL code section.
+2. Select “782 – Expense Account” from dropdown.
+3. Click Next.
+
+Valid payment amount is entered in the amount field.
+
+1. Navigate to the GL code section.
+2. Proceed without selecting a GL code.
+3. Click Next.
+
+Valid recipient, payment method, payment amount, and GL code are selected.
+
+1. Review all payment details.
+2. Click Confirm Payment.
+3. Verify confirmation message is displayed.
+
+Valid recipient, ACH method, GL code, and amount greater than account balance entered.
+
+1. Review payment exceeding account balance.
+2. Click Confirm Payment.
+3. Verify error message is displayed.
+
+Payment confirmation message is displayed successfully.
+
+1. Navigate to transaction history.
+2. Verify the recently completed transaction reflects the accurate details.
+
+====================================================================================================================
+Feature: Payment Processing Functionality
+
+@navigation
+Scenario: User opens the dashboard page
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+Then the page content should load correctly
+
+@payment @positive
+Scenario: User clicks on Payment and verifies the Payment section
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+When the user clicks on the Payment menu/button
+Then the Payment section should be loaded
+
+@payment @positive
+Scenario: User searches for and selects a valid recipient
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And the Payment section is loaded successfully
+When the user clicks on Send Money
+And searches for the recipient "Jason Green"
+And selects "Jason Green" from the search results
+Then a valid recipient should be selected in the recipient field
+
+@payment @negative
+Scenario: User searches for a non-existent recipient
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And the Payment section is loaded successfully
+When the user clicks on Send Money
+And searches for a non-existent or invalid recipient name like "Invalid User"
+Then no recipient should be selected
+
+@payment @positive
+Scenario: User selects ACH as the payment method
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient is selected in the recipient field
+When the user navigates to the payment method section
+And selects ACH as the payment method
+Then the ACH payment method should be selected successfully
+
+@payment @negative
+Scenario: User attempts to select an invalid payment method
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient is selected in the recipient field
+When the user navigates to the payment method section
+And attempts to select an unsupported method like "Invalid Method"
+Then the ACH payment method should be selected successfully
+
+@payment @positive
+Scenario: User enters a valid payment amount
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient is selected in the recipient field
+And the ACH payment method is selected
+When $100 is entered in the payment amount field
+Then the entered amount should be accepted
+
+@payment @negative
+Scenario Outline: User enters invalid payment amounts
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient is selected in the recipient field
+And the ACH payment method is selected
+When invalid payment amount of "<invalid_amount>" is entered in the payment amount field
+Then errors should be displayed for each invalid input
+
+Examples:
+    | invalid_amount |
+    | $0             |
+    | -50            |
+    | "abc"          |
+
+@payment @positive
+Scenario: User selects GL code and proceeds
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient is selected in the recipient field
+And the ACH payment method is selected
+And $100 is entered in the payment amount field
+When the user selects "782 - Expense Account" from the dropdown in the GL code section
+And clicks Next
+Then the valid payment details should be entered
+
+@payment @negative
+Scenario: User proceeds without selecting a GL code
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a valid recipient, payment method, and amount are selected
+When the user proceeds without selecting a GL code
+And clicks Next
+Then an error should be displayed indicating the missing GL code
+
+@payment @positive
+Scenario: User confirms payment with valid details
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And all required details are selected or entered
+When the user reviews all payment details
+And clicks Confirm Payment
+Then a confirmation message should be displayed
+
+@payment @negative
+Scenario: User confirms payment exceeding account balance
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And all required details are selected or entered, including an amount greater than the account balance
+When the user confirms the payment
+Then an error message should be displayed
+
+@history
+Scenario: User verifies the completed transaction in the transaction history
+Given the user navigates to "https://demo.mercury.com/accounts/credit"
+And a payment transaction has been successfully completed
+When the user navigates to the transaction history
+Then the accurate details of the completed transaction should be reflected
